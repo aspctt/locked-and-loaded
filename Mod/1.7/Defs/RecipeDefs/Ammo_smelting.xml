@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!--
+		Smelting bills for ammo and single-use launchers. A bill takes one crafting batch of a single
+		thing and gives back half of each ingredient of that thing's own make recipe, rounded down.
+		The work is a quarter of the make recipe's.
+
+		What each bill accepts is worked out at startup by AmmoSmelting.cs, from the categories below.
+		Ammo outside all of these categories is sorted by its mass per round.
+	-->
+
+	<RecipeDef Name="LAL_SmeltingBase" Abstract="True">
+		<jobString>Smelting ammo.</jobString>
+		<!-- Only shown while a bill has nothing to melt yet. The real work depends on the ammo. -->
+		<workAmount>500</workAmount>
+		<workSpeedStat>SmeltingSpeed</workSpeedStat>
+		<effectWorking>Smelt</effectWorking>
+		<soundWorking>Recipe_Smelt</soundWorking>
+		<workerClass>LockedAndLoaded.RecipeWorker_Smelting</workerClass>
+		<ingredientValueGetterClass>LockedAndLoaded.IngredientValueGetter_CraftingBatch</ingredientValueGetterClass>
+		<recipeUsers>
+			<li>ElectricSmelter</li>
+			<li MayRequire="VanillaExpanded.VFEProduction">VFE_FueledSmelter</li>
+		</recipeUsers>
+	</RecipeDef>
+
+	<RecipeDef ParentName="LAL_SmeltingBase">
+		<defName>LAL_SmeltAmmo_SmallArms</defName>
+		<label>smelt small arms ammo</label>
+		<description>Pull pistol, rifle and shotgun cartridges apart and melt them down, recovering part of the materials and propellant.</description>
+		<modExtensions>
+			<li Class="LockedAndLoaded.SmeltingExtension">
+				<ammoCategories>
+					<li>AmmoPistols</li>
+					<li>AmmoRifles</li>
+					<li>AmmoShotguns</li>
+				</ammoCategories>
+				<otherAmmoMass>0~0.09</otherAmmoMass>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<RecipeDef ParentName="LAL_SmeltingBase">
+		<defName>LAL_SmeltAmmo_HeavyCartridges</defName>
+		<label>smelt heavy cartridges</label>
+		<description>Pull high caliber cartridges apart and melt them down, recovering part of the materials and propellant.</description>
+		<modExtensions>
+			<li Class="LockedAndLoaded.SmeltingExtension">
+				<ammoCategories>
+					<li>AmmoHighCaliber</li>
+				</ammoCategories>
+				<otherAmmoMass>0.09~0.2</otherAmmoMass>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<RecipeDef ParentName="LAL_SmeltingBase">
+		<defName>LAL_SmeltAmmo_Shells</defName>
+		<label>smelt shells and grenades</label>
+		<description>Take shells and launcher grenades apart and melt them down, recovering part of the materials, filler and propellant.</description>
+		<modExtensions>
+			<li Class="LockedAndLoaded.SmeltingExtension">
+				<ammoCategories>
+					<li>AmmoShells</li>
+					<li>AmmoGrenades</li>
+				</ammoCategories>
+				<otherAmmoMass>0.2~99999</otherAmmoMass>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<RecipeDef ParentName="LAL_SmeltingBase">
+		<defName>LAL_SmeltAmmo_Rockets</defName>
+		<label>smelt rockets</label>
+		<description>Take rockets and missiles apart and melt them down, recovering part of the materials, filler and propellant.</description>
+		<modExtensions>
+			<li Class="LockedAndLoaded.SmeltingExtension">
+				<ammoCategories>
+					<li>AmmoRockets</li>
+					<li>AmmoMissiles</li>
+				</ammoCategories>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+	<RecipeDef ParentName="LAL_SmeltingBase">
+		<defName>LAL_ScrapSingleUseLaunchers</defName>
+		<label>scrap single-use launchers</label>
+		<description>Take single-use rocket launchers apart and melt them down, recovering part of what they cost to make.</description>
+		<jobString>Scrapping launchers.</jobString>
+		<modExtensions>
+			<li Class="LockedAndLoaded.SmeltingExtension">
+				<singleUseLaunchers>true</singleUseLaunchers>
+			</li>
+		</modExtensions>
+	</RecipeDef>
+
+</Defs>

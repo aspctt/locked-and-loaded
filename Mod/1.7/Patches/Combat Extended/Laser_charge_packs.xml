@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Laser charge packs. One pack is a full charge for any laser weapon instead of a single shot,
+		see LaserChargePacks.cs. The pack itself is sized for that here: heavier and bulkier than one
+		Combat Extended shot, far lighter than the magazine of shots it replaces.
+		The bulk recipes are in Defs/RecipeDefs/Laser_charge_packs.xml.
+	-->
+
+	<!-- ==================== The packs ==================== -->
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[@Name="LaserChargePackBase"]/statBases/Mass</xpath>
+		<value>
+			<Mass>0.2</Mass>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[@Name="LaserChargePackBase"]/statBases/Bulk</xpath>
+		<value>
+			<Bulk>0.25</Bulk>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[@Name="LaserChargePackBase"]/stackLimit</xpath>
+		<value>
+			<stackLimit>50</stackLimit>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[@Name="LaserChargePackBase"]/description</xpath>
+		<value>
+			<description>A universal charge pack for laser weapons. One pack is a full charge for any of them, whatever the size of the weapon. A pack that has been fired from cannot be taken back out.</description>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Ammo_LaserChargePack_Mech"]/description</xpath>
+		<value>
+			<description>A mechanoid manufactured charge pack for laser weapons. One pack is a full charge. A pack that has been fired from cannot be taken back out.</description>
+		</value>
+	</Operation>
+
+	<!-- Combat Extended prices the mechanoid pack per shot -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="Ammo_LaserChargePack_Mech"]/statBases/MarketValue</xpath>
+		<value>
+			<MarketValue>1.5</MarketValue>
+		</value>
+	</Operation>
+
+	<!-- ==================== Small batch recipes ==================== -->
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_LaserChargePack"]</xpath>
+		<value>
+			<RecipeDef ParentName="ChargeAmmoRecipeBase">
+				<defName>MakeAmmo_LaserChargePack</defName>
+				<label>make laser charge pack x3</label>
+				<description>Craft 3 laser charge packs.</description>
+				<jobString>Making laser charge packs.</jobString>
+				<ingredients>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>Plasteel</li>
+							</thingDefs>
+						</filter>
+						<count>4</count>
+					</li>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>Steel</li>
+							</thingDefs>
+						</filter>
+						<count>2</count>
+					</li>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>ComponentIndustrial</li>
+							</thingDefs>
+						</filter>
+						<count>1</count>
+					</li>
+				</ingredients>
+				<fixedIngredientFilter>
+					<thingDefs>
+						<li>Plasteel</li>
+						<li>Steel</li>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</fixedIngredientFilter>
+				<products>
+					<Ammo_LaserChargePack>3</Ammo_LaserChargePack>
+				</products>
+				<workAmount>2400</workAmount>
+			</RecipeDef>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_LaserChargePack_Mech"]</xpath>
+		<value>
+			<RecipeDef ParentName="ChargeAmmoRecipeBase" MayRequire="Ludeon.RimWorld.Biotech">
+				<defName>MakeAmmo_LaserChargePack_Mech</defName>
+				<label>make mechanoid laser charge pack x3</label>
+				<description>Craft 3 mechanoid laser charge packs.</description>
+				<jobString>Making mechanoid laser charge packs.</jobString>
+				<ingredients>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>Plasteel</li>
+							</thingDefs>
+						</filter>
+						<count>4</count>
+					</li>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>Steel</li>
+							</thingDefs>
+						</filter>
+						<count>2</count>
+					</li>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>ComponentIndustrial</li>
+							</thingDefs>
+						</filter>
+						<count>1</count>
+					</li>
+				</ingredients>
+				<fixedIngredientFilter>
+					<thingDefs>
+						<li>Plasteel</li>
+						<li>Steel</li>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</fixedIngredientFilter>
+				<products>
+					<Ammo_LaserChargePack_Mech>3</Ammo_LaserChargePack_Mech>
+				</products>
+				<workAmount>2400</workAmount>
+			</RecipeDef>
+		</value>
+	</Operation>
+
+</Patch>

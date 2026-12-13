@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<!-- Ammo recipes: {0} is the ammo's label, {1} the batch size -->
+	<LAL_AmmoRecipeDescription>Craft {0} x{1}.</LAL_AmmoRecipeDescription>
+
+	<!-- Smelting bills: {0} is the share that comes back -->
+	<LAL_SmeltingRequirement>One crafting batch of a single ticked item</LAL_SmeltingRequirement>
+	<LAL_SmeltingReturn>Gives back {0} of what the batch cost to make, rounded down. Nothing is ticked on a new bill.</LAL_SmeltingReturn>
+
+	<!-- Laser charge packs: {0} is the pawn's name -->
+	<LAL_NoSpareChargePack>{0} has no spare charge pack. The current charge stays loaded.</LAL_NoSpareChargePack>
+
+	<!-- Laser charge packs, shown once when an older save is converted: {0} is the old packs per new pack -->
+	<LAL_LaserPacksConverted>A laser charge pack is now a full charge instead of a single shot. The packs in this save were converted, {0} old packs to one.</LAL_LaserPacksConverted>
+
+	<!-- Quiver, added to its description: {0} is the share of the aiming time that is left -->
+	<LAL_QuiverAiming>With Combat Extended, the wearer aims neolithic and medieval bows and crossbows in {0} of the usual time.</LAL_QuiverAiming>
+
+</LanguageData>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Flamethrower: recoil 0.85 to 0.35, the value Combat Extended uses on its own flamethrowers.
+		The verb is the one Combat Extended's patch for Vanilla Weapons Expanded puts on the gun.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationSequence" MayRequire="VanillaExpanded.VWE">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="VWE_Gun_Flamethrower"]/verbs/li[@Class="CombatExtended.VerbPropertiesCE"]/recoilAmount</xpath>
+						<value>
+							<recoilAmount>0.35</recoilAmount>
+						</value>
+					</li>
+				</operations>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

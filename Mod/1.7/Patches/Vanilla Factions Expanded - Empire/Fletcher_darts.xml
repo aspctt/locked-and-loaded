@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Fletcher darts: batches of 20 instead of 50 for nearly the same materials and work, plus
+		neutroamine for the payload. That makes a dart about 2.4 times as expensive.
+		The recipe comes from Combat Extended's patch for Vanilla Factions Expanded - Empire. It is
+		balanced by hand, so the HandTunedRecipe marker keeps the startup pass in AmmoRecipes.cs off it.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationReplace" MayRequire="OskarPotocki.VFE.Empire">
+				<xpath>Defs/RecipeDef[defName="MakeAmmo_FletcherDart"]</xpath>
+				<value>
+					<RecipeDef ParentName="ChargeAmmoRecipeBase">
+						<defName>MakeAmmo_FletcherDart</defName>
+						<label>make fletcher dart cartridge x20</label>
+						<description>Craft 20 fletcher dart cartridges.</description>
+						<jobString>Making fletcher dart cartridges.</jobString>
+						<ingredients>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>Plasteel</li>
+									</thingDefs>
+								</filter>
+								<count>30</count>
+							</li>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>Steel</li>
+									</thingDefs>
+								</filter>
+								<count>6</count>
+							</li>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>ComponentIndustrial</li>
+									</thingDefs>
+								</filter>
+								<count>14</count>
+							</li>
+							<li>
+								<filter>
+									<thingDefs>
+										<li>Neutroamine</li>
+									</thingDefs>
+								</filter>
+								<count>10</count>
+							</li>
+						</ingredients>
+						<fixedIngredientFilter>
+							<thingDefs>
+								<li>Plasteel</li>
+								<li>Steel</li>
+								<li>ComponentIndustrial</li>
+								<li>Neutroamine</li>
+							</thingDefs>
+						</fixedIngredientFilter>
+						<products>
+							<Ammo_FletcherDart>20</Ammo_FletcherDart>
+						</products>
+						<workAmount>32000</workAmount>
+						<modExtensions>
+							<li Class="LockedAndLoaded.HandTunedRecipe" />
+						</modExtensions>
+					</RecipeDef>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

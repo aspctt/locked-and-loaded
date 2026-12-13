@@ -1,0 +1,88 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!--
+		Locked & Loaded for RimWorld 1.7, which runs on Ludeon's Waylith engine on
+		.NET 10 rather than on Unity's Mono. There is no build for older versions.
+
+		Build:  dotnet build src\LockedAndLoaded.csproj -c Release
+		Output: Mod\1.7\Assemblies\LockedAndLoaded.dll
+	-->
+	<PropertyGroup>
+		<AssemblyName>LockedAndLoaded</AssemblyName>
+		<!-- The game's runtime. The ".0" matters: "net10" alone is a different framework. -->
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<WarningsAsErrors>nullable</WarningsAsErrors>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<!-- The game ignores a .deps.json, so none is written next to the DLL. -->
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+		<Deterministic>true</Deterministic>
+
+		<!-- Compiled DLL drops straight into the mod's versioned Assemblies folder. -->
+		<OutputPath>..\Mod\1.7\Assemblies\</OutputPath>
+		<!-- Don't drag the game's, Harmony's or Combat Extended's DLLs into the mod folder. -->
+		<CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+	</PropertyGroup>
+
+	<!--
+		The shipped Release build carries no symbols. A Debug build embeds them in the DLL
+		itself, since 1.7 lets a debugger attach to the game directly: no extra file lands
+		in the mod folder, and breakpoints work without Doorstop.
+	-->
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<DebugType>none</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+		<DebugType>embedded</DebugType>
+	</PropertyGroup>
+
+	<!--
+		Paths to RimWorld, Harmony and Combat Extended. Defaults point at this machine's
+		installs; override on the command line with:
+			dotnet build -p:RimWorldDir=... -p:HarmonyDir=... -p:CombatExtendedDir=...
+		1.7 keeps its managed DLLs in the game's own folder, next to RimWorld.exe.
+
+		Combat Extended's Workshop version is still the 1.6 one, whose DLL is built against
+		Unity and cannot be referenced here. Until it updates, the default is an unpacked copy
+		of the development snapshot that Combat Extended's GitHub page links to. After that it
+		can point at the Workshop folder, ...\workshop\content\294100\2890901044.
+	-->
+	<PropertyGroup>
+		<RimWorldDir Condition="'$(RimWorldDir)' == ''">S:\SteamLibrary\steamapps\common\RimWorld</RimWorldDir>
+		<HarmonyDir Condition="'$(HarmonyDir)' == ''">S:\SteamLibrary\steamapps\workshop\content\294100\2009463077\1.7\Assemblies</HarmonyDir>
+		<CombatExtendedDir Condition="'$(CombatExtendedDir)' == ''">..\external-files\other-mods\CombatExtended</CombatExtendedDir>
+	</PropertyGroup>
+
+	<!--
+		Assembly-CSharp is the game. UnityStubs is Waylith's own copy of the Unity API the
+		game and mods are written against (UnityEngine.Vector3, Mathf and the rest), and
+		Waylith is the engine underneath, which the game's own types expose in places. Unity's
+		module DLLs are gone in 1.7.
+	-->
+	<ItemGroup>
+		<Reference Include="Assembly-CSharp">
+			<HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityStubs">
+			<HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Waylith">
+			<HintPath>$(RimWorldDir)\Waylith.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="0Harmony">
+			<HintPath>$(HarmonyDir)\0Harmony.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="CombatExtended">
+			<HintPath>$(CombatExtendedDir)\Assemblies\CombatExtended.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+</Project>

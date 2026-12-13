@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		FSX refining. Combat Extended has one bill per bench. They become the bulk bills here, at CE's own
+		chemfuel and work per FSX, and keep their defNames so bills in existing saves carry over.
+		The single bills are in Defs/RecipeDefs/FSX_refining.xml.
+
+		Per FSX: 12 chemfuel and 100 work at the refinery, 14 chemfuel and 140 work at the drug lab.
+	-->
+
+	<!-- Biofuel refinery, bulk: 120 chemfuel to 10 FSX -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/RecipeDef[defName="Make_FSXRefinery"]/label</xpath>
+				<value>
+					<label>synthesize FSX x10</label>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/RecipeDef[defName="Make_FSXRefinery"]/description</xpath>
+				<value>
+					<description>Use the refinery to synthesize 10 FSX from chemfuel.</description>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/RecipeDef[defName="Make_FSXRefinery"]/workAmount</xpath>
+				<value>
+					<workAmount>1000</workAmount>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/RecipeDef[defName="Make_FSXRefinery"]/ingredients/li/count</xpath>
+				<value>
+					<count>120</count>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/RecipeDef[defName="Make_FSXRefinery"]/products/FSX</xpath>
+				<value>
+					<FSX>10</FSX>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+
+	<!-- Drug lab, bulk: 140 chemfuel to 10 FSX -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/RecipeDef[defName="Make_FSXDrugLab"]/label</xpath>
+				<value>
+					<label>synthesize FSX x10</label>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/RecipeDef[defName="Make_FSXDrugLab"]/description</xpath>
+				<value>
+					<description>Synthesize 10 FSX from chemfuel using chemistry equipment.</description>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/RecipeDef[defName="Make_FSXDrugLab"]/workAmount</xpath>
+				<value>
+					<workAmount>1400</workAmount>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/RecipeDef[defName="Make_FSXDrugLab"]/ingredients/li/count</xpath>
+				<value>
+					<count>140</count>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/RecipeDef[defName="Make_FSXDrugLab"]/products/FSX</xpath>
+				<value>
+					<FSX>10</FSX>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Real-world names for the Vanilla Weapons Expanded SMG, light SMG and carbine.
+		The carbine op is conditional: other mods can remove the weapon, and it applies only where the
+		weapon is still there.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationSequence" MayRequire="VanillaExpanded.VWE">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="VWE_Gun_SMG"]/label</xpath>
+						<value>
+							<label>MP5K</label>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="VWE_Gun_LightSMG"]/label</xpath>
+						<value>
+							<label>UZI</label>
+						</value>
+					</li>
+					<li Class="PatchOperationConditional">
+						<xpath>Defs/ThingDef[defName="VWE_Gun_Carbine"]/label</xpath>
+						<match Class="PatchOperationReplace">
+							<xpath>Defs/ThingDef[defName="VWE_Gun_Carbine"]/label</xpath>
+							<value>
+								<label>AUG</label>
+							</value>
+						</match>
+					</li>
+				</operations>
+			</li>
+		</operations>
+	</Operation>
+
+	<!-- Odyssey unique variants -->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationSequence" MayRequire="VanillaExpanded.VWE">
+				<operations>
+					<li Class="PatchOperationSequence" MayRequire="Ludeon.RimWorld.Odyssey">
+						<operations>
+							<li Class="PatchOperationConditional">
+								<xpath>Defs/ThingDef[defName="VWE_Gun_SMG_Unique"]/label</xpath>
+								<match Class="PatchOperationReplace">
+									<xpath>Defs/ThingDef[defName="VWE_Gun_SMG_Unique"]/label</xpath>
+									<value>
+										<label>unique MP5K</label>
+									</value>
+								</match>
+							</li>
+							<li Class="PatchOperationConditional">
+								<xpath>Defs/ThingDef[defName="VWE_Gun_LightSMG_Unique"]/label</xpath>
+								<match Class="PatchOperationReplace">
+									<xpath>Defs/ThingDef[defName="VWE_Gun_LightSMG_Unique"]/label</xpath>
+									<value>
+										<label>unique UZI</label>
+									</value>
+								</match>
+							</li>
+							<li Class="PatchOperationConditional">
+								<xpath>Defs/ThingDef[defName="VWE_Gun_Carbine_Unique"]/label</xpath>
+								<match Class="PatchOperationReplace">
+									<xpath>Defs/ThingDef[defName="VWE_Gun_Carbine_Unique"]/label</xpath>
+									<value>
+										<label>unique AUG</label>
+									</value>
+								</match>
+							</li>
+						</operations>
+					</li>
+				</operations>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Locked &amp; Loaded</name>
+	<author>aspctt</author>
+	<modVersion>1.0.0</modVersion>
+	<packageId>aspctt.lockedandloaded</packageId>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<description>A Combat Extended overhaul built around CE's caliber-specific ammo: a tighter ammo economy, CE fixes and balance changes. Work in progress.</description>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+		</li>
+		<li>
+			<packageId>CETeam.CombatExtended</packageId>
+			<displayName>Combat Extended</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2890901044</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+		<li>CETeam.CombatExtended</li>
+		<li>CETeam.CombatExtendedArmors</li>
+		<li>CETeam.CombatExtendedArmory</li>
+		<li>CETeam.CombatExtendedGuns</li>
+		<li>CETeam.CombatExtendedMelee</li>
+		<li>VanillaExpanded.VWE</li>
+		<li>VanillaExpanded.VFEProduction</li>
+		<li>OskarPotocki.VFE.Empire</li>
+		<li>OskarPotocki.VFE.Tribals</li>
+	</loadAfter>
+</ModMetaData>

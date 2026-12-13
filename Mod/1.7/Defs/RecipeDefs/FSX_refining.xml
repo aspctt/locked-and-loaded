@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!--
+		FSX refining, single bills. The bulk bills are Combat Extended's own recipes, changed in
+		Patches/Combat Extended/FSX_refining.xml.
+
+		Per FSX: 12 chemfuel and 100 work at the refinery, 14 chemfuel and 140 work at the drug lab.
+	-->
+
+	<!-- Biofuel refinery, single: 12 chemfuel to 1 FSX -->
+	<RecipeDef>
+		<defName>LAL_Make_FSXRefinery_Single</defName>
+		<label>synthesize FSX</label>
+		<description>Use the refinery to synthesize 1 FSX from chemfuel.</description>
+		<jobString>Synthesizing FSX</jobString>
+		<workAmount>100</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Cremate</soundWorking>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Chemfuel</li>
+					</thingDefs>
+				</filter>
+				<count>12</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Chemfuel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<FSX>1</FSX>
+		</products>
+		<recipeUsers>
+			<li>BiofuelRefinery</li>
+		</recipeUsers>
+		<workSkill>Crafting</workSkill>
+	</RecipeDef>
+
+	<!-- Drug lab, single: 14 chemfuel to 1 FSX -->
+	<RecipeDef>
+		<defName>LAL_Make_FSXDrugLab_Single</defName>
+		<label>synthesize FSX</label>
+		<description>Synthesize 1 FSX from chemfuel using chemistry equipment.</description>
+		<jobString>Synthesizing FSX</jobString>
+		<workAmount>140</workAmount>
+		<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Drug</soundWorking>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Chemfuel</li>
+					</thingDefs>
+				</filter>
+				<count>14</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Chemfuel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<FSX>1</FSX>
+		</products>
+		<recipeUsers>
+			<li>DrugLab</li>
+		</recipeUsers>
+		<workSkill>Intellectual</workSkill>
+		<skillRequirements>
+			<Intellectual>4</Intellectual>
+		</skillRequirements>
+	</RecipeDef>
+
+</Defs>

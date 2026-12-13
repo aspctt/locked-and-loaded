@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Primitive and blackpowder ammo, balanced by hand. The startup pass in AmmoRecipes.cs leaves
+		neolithic and medieval ammo alone, and skips the flares through the HandTunedRecipe marker.
+		The new recipes that go with these are in Defs/RecipeDefs/Primitive_ammo.xml.
+	-->
+
+	<!-- ==================== Arrows ==================== -->
+	<!-- Batches of 20 for what 10 cost in Combat Extended, at a fifth more work per arrow -->
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Stone"]/label</xpath>
+		<value>
+			<label>make stone arrows x20</label>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Stone"]/description</xpath>
+		<value>
+			<description>Craft 20 stone arrows.</description>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Stone"]/workAmount</xpath>
+		<value>
+			<workAmount>240</workAmount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Stone"]/products/Ammo_Arrow_Stone</xpath>
+		<value>
+			<Ammo_Arrow_Stone>20</Ammo_Arrow_Stone>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Steel"]/label</xpath>
+		<value>
+			<label>make steel arrows x20</label>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Steel"]/description</xpath>
+		<value>
+			<description>Craft 20 steel arrows.</description>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Steel"]/workAmount</xpath>
+		<value>
+			<workAmount>720</workAmount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Steel"]/products/Ammo_Arrow_Steel</xpath>
+		<value>
+			<Ammo_Arrow_Steel>20</Ammo_Arrow_Steel>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Plasteel"]/label</xpath>
+		<value>
+			<label>make plasteel arrows x20</label>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Plasteel"]/description</xpath>
+		<value>
+			<description>Craft 20 plasteel arrows.</description>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Plasteel"]/workAmount</xpath>
+		<value>
+			<workAmount>1200</workAmount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Plasteel"]/products/Ammo_Arrow_Plasteel</xpath>
+		<value>
+			<Ammo_Arrow_Plasteel>20</Ammo_Arrow_Plasteel>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Venom"]/label</xpath>
+		<value>
+			<label>make venom arrows x20</label>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Venom"]/description</xpath>
+		<value>
+			<description>Craft 20 venom arrows.</description>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Venom"]/workAmount</xpath>
+		<value>
+			<workAmount>1440</workAmount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Venom"]/products/Ammo_Arrow_Venom</xpath>
+		<value>
+			<Ammo_Arrow_Venom>20</Ammo_Arrow_Venom>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Flame"]/label</xpath>
+		<value>
+			<label>make flame arrows x20</label>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Flame"]/description</xpath>
+		<value>
+			<description>Craft 20 flame arrows.</description>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Flame"]/workAmount</xpath>
+		<value>
+			<workAmount>1680</workAmount>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Arrow_Flame"]/products/Ammo_Arrow_Flame</xpath>
+		<value>
+			<Ammo_Arrow_Flame>20</Ammo_Arrow_Flame>
+		</value>
+	</Operation>
+
+	<!-- ==================== Sling bullets ==================== -->
+	<!-- Stone from a chunk takes 2.5 times the work. Steel drops from 18 to 5 steel per 100. -->
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_SlingBullet_Stone"]/workAmount</xpath>
+		<value>
+			<workAmount>1500</workAmount>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_SlingBullet_Steel"]/ingredients/li[filter/thingDefs/li="Steel"]/count</xpath>
+		<value>
+			<count>5</count>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_SlingBullet_Steel"]/workAmount</xpath>
+		<value>
+			<workAmount>1000</workAmount>
+		</value>
+	</Operation>
+
+	<!-- ==================== Musket balls and blunderbuss shot ==================== -->
+	<!-- Half the steel and about 60% of the work, plus one unit of any propellant per batch -->
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_MusketBall"]/ingredients</xpath>
+		<value>
+			<ingredients>
+				<li>
+					<filter>
+						<thingDefs>
+							<li>Steel</li>
+						</thingDefs>
+					</filter>
+					<count>10</count>
+				</li>
+				<li>
+					<filter>
+						<thingDefs>
+							<li>Chemfuel</li>
+							<li>FSX</li>
+							<li>Prometheum</li>
+						</thingDefs>
+					</filter>
+					<count>1</count>
+				</li>
+			</ingredients>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_MusketBall"]/fixedIngredientFilter</xpath>
+		<value>
+			<fixedIngredientFilter>
+				<thingDefs>
+					<li>Steel</li>
+					<li>Chemfuel</li>
+					<li>FSX</li>
+					<li>Prometheum</li>
+				</thingDefs>
+			</fixedIngredientFilter>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_MusketBall"]/workAmount</xpath>
+		<value>
+			<workAmount>1200</workAmount>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_BlunderbussShot"]/ingredients</xpath>
+		<value>
+			<ingredients>
+				<li>
+					<filter>
+						<thingDefs>
+							<li>Steel</li>
+						</thingDefs>
+					</filter>
+					<count>12</count>
+				</li>
+				<li>
+					<filter>
+						<thingDefs>
+							<li>Chemfuel</li>
+							<li>FSX</li>
+							<li>Prometheum</li>
+						</thingDefs>
+					</filter>
+					<count>1</count>
+				</li>
+			</ingredients>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_BlunderbussShot"]/fixedIngredientFilter</xpath>
+		<value>
+			<fixedIngredientFilter>
+				<thingDefs>
+					<li>Steel</li>
+					<li>Chemfuel</li>
+					<li>FSX</li>
+					<li>Prometheum</li>
+				</thingDefs>
+			</fixedIngredientFilter>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_BlunderbussShot"]/workAmount</xpath>
+		<value>
+			<workAmount>1400</workAmount>
+		</value>
+	</Operation>
+
+	<!-- ==================== Mortar grenades ==================== -->
+	<!-- 40 for the materials of 25, with chemfuel next to the FSX -->
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_MortarGrenade"]</xpath>
+		<value>
+			<RecipeDef ParentName="AmmoRecipeBase">
+				<defName>MakeAmmo_MortarGrenade</defName>
+				<label>make mortar grenade x40</label>
+				<description>Craft 40 mortar grenades.</description>
+				<jobString>Making mortar grenades.</jobString>
+				<researchPrerequisite>CE_Gunpowder</researchPrerequisite>
+				<ingredients>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>Steel</li>
+							</thingDefs>
+						</filter>
+						<count>48</count>
+					</li>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>FSX</li>
+							</thingDefs>
+						</filter>
+						<count>4</count>
+					</li>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>Chemfuel</li>
+							</thingDefs>
+						</filter>
+						<count>4</count>
+					</li>
+				</ingredients>
+				<fixedIngredientFilter>
+					<thingDefs>
+						<li>Steel</li>
+						<li>FSX</li>
+						<li>Chemfuel</li>
+					</thingDefs>
+				</fixedIngredientFilter>
+				<products>
+					<Ammo_MortarGrenade>40</Ammo_MortarGrenade>
+				</products>
+				<workAmount>8000</workAmount>
+			</RecipeDef>
+		</value>
+	</Operation>
+
+	<!-- ==================== Flares ==================== -->
+	<!-- Batches of 50, FSX in place of prometheum, 16 work per flare instead of 10 -->
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_Flare"]</xpath>
+		<value>
+			<RecipeDef ParentName="AmmoRecipeBase">
+				<defName>MakeAmmo_Flare</defName>
+				<label>make flare x50</label>
+				<description>Craft 50 flare shells.</description>
+				<jobString>Making flare shells.</jobString>
+				<ingredients>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>Steel</li>
+							</thingDefs>
+						</filter>
+						<count>5</count>
+					</li>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>FSX</li>
+							</thingDefs>
+						</filter>
+						<count>1</count>
+					</li>
+				</ingredients>
+				<fixedIngredientFilter>
+					<thingDefs>
+						<li>Steel</li>
+						<li>FSX</li>
+					</thingDefs>
+				</fixedIngredientFilter>
+				<products>
+					<Ammo_Flare>50</Ammo_Flare>
+				</products>
+				<workAmount>800</workAmount>
+				<modExtensions>
+					<li Class="LockedAndLoaded.HandTunedRecipe" />
+				</modExtensions>
+			</RecipeDef>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>Defs/RecipeDef[defName="MakeAmmo_FlareBioferrite"]</xpath>
+		<value>
+			<RecipeDef ParentName="AmmoRecipeBase" MayRequire="Ludeon.RimWorld.Anomaly">
+				<defName>MakeAmmo_FlareBioferrite</defName>
+				<label>make bioferrite flare x50</label>
+				<description>Craft 50 bioferrite flare shells.</description>
+				<jobString>Making bioferrite flare shells.</jobString>
+				<researchPrerequisite>DisruptorFlares</researchPrerequisite>
+				<ingredients>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>Steel</li>
+							</thingDefs>
+						</filter>
+						<count>5</count>
+					</li>
+					<li>
+						<filter>
+							<thingDefs>
+								<li>Bioferrite</li>
+							</thingDefs>
+						</filter>
+						<count>1</count>
+					</li>
+				</ingredients>
+				<fixedIngredientFilter>
+					<thingDefs>
+						<li>Steel</li>
+						<li>Bioferrite</li>
+					</thingDefs>
+				</fixedIngredientFilter>
+				<products>
+					<Ammo_FlareBioferrite>50</Ammo_FlareBioferrite>
+				</products>
+				<workAmount>800</workAmount>
+				<modExtensions>
+					<li Class="LockedAndLoaded.HandTunedRecipe" />
+				</modExtensions>
+			</RecipeDef>
+		</value>
+	</Operation>
+
+</Patch>

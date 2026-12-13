@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Throwing rocks: one stone block makes 40 rocks instead of 10, for the same work.
+		The recipe comes from Combat Extended's patch for Vanilla Weapons Expanded.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationSequence" MayRequire="VanillaExpanded.VWE">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/RecipeDef[defName="MakeThrowingRocks"]/label</xpath>
+						<value>
+							<label>make throwing rocks x40</label>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/RecipeDef[defName="MakeThrowingRocks"]/description</xpath>
+						<value>
+							<description>Craft 40 throwing rocks.</description>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/RecipeDef[defName="MakeThrowingRocks"]/products/VWE_Throwing_Rocks</xpath>
+						<value>
+							<VWE_Throwing_Rocks>40</VWE_Throwing_Rocks>
+						</value>
+					</li>
+				</operations>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

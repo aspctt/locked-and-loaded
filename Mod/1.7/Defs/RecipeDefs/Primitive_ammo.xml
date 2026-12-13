@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!--
+		New recipes for primitive ammo and throwing weapons. The changes to Combat Extended's own
+		recipes are in Patches/Combat Extended/Primitive_ammo.xml.
+	-->
+
+	<!-- ==================== Re-tipped arrows ==================== -->
+	<!-- Steel arrows plus the tip's extra ingredient, for less work than starting from scratch -->
+
+	<RecipeDef ParentName="AmmoRecipeNeolithicBase">
+		<defName>LAL_RetipArrows_Venom</defName>
+		<label>re-tip steel arrows with venom x20</label>
+		<description>Coat the heads of 20 steel arrows with herbal venom, turning them into venom arrows.</description>
+		<jobString>Re-tipping arrows.</jobString>
+		<workAmount>480</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Ammo_Arrow_Steel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MedicineHerbal</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Ammo_Arrow_Steel</li>
+				<li>MedicineHerbal</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Ammo_Arrow_Venom>20</Ammo_Arrow_Venom>
+		</products>
+		<recipeUsers>
+			<li>CraftingSpot</li>
+			<li>FueledSmithy</li>
+			<li>ElectricSmithy</li>
+		</recipeUsers>
+	</RecipeDef>
+
+	<RecipeDef ParentName="AmmoRecipeNeolithicBase">
+		<defName>LAL_RetipArrows_Flame</defName>
+		<label>re-tip steel arrows with fuel x20</label>
+		<description>Wrap the heads of 20 steel arrows and soak them in fuel, turning them into flame arrows. Chemfuel, FSX and prometheum all work.</description>
+		<jobString>Re-tipping arrows.</jobString>
+		<workAmount>640</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Ammo_Arrow_Steel</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Chemfuel</li>
+						<li>FSX</li>
+						<li>Prometheum</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Ammo_Arrow_Steel</li>
+				<li>Chemfuel</li>
+				<li>FSX</li>
+				<li>Prometheum</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Ammo_Arrow_Flame>20</Ammo_Arrow_Flame>
+		</products>
+		<recipeUsers>
+			<li>CraftingSpot</li>
+			<li>FueledSmithy</li>
+			<li>ElectricSmithy</li>
+		</recipeUsers>
+	</RecipeDef>
+
+	<!-- ==================== Sling bullets from stone blocks ==================== -->
+	<!-- Same yield and work per bullet as a whole chunk: 20 blocks make 500 -->
+
+	<RecipeDef ParentName="AmmoRecipeNeolithicBase">
+		<defName>LAL_MakeAmmo_SlingBullet_Stone_Blocks</defName>
+		<label>make stone sling bullets from blocks x100</label>
+		<description>Make 100 stone sling bullets out of stone blocks.</description>
+		<jobString>Making stone sling bullets.</jobString>
+		<workAmount>300</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>StoneBlocks</li>
+					</categories>
+				</filter>
+				<count>4</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>StoneBlocks</li>
+			</categories>
+		</fixedIngredientFilter>
+		<products>
+			<Ammo_SlingBullet_Stone>100</Ammo_SlingBullet_Stone>
+		</products>
+		<recipeUsers>
+			<li>CraftingSpot</li>
+			<li>FueledSmithy</li>
+			<li>ElectricSmithy</li>
+		</recipeUsers>
+	</RecipeDef>
+
+	<!-- ==================== Single throwing weapons ==================== -->
+	<!-- One at a time, at the same cost and work per item as the batch recipes -->
+
+	<RecipeDef ParentName="GrenadeRecipeBase" MayRequire="VanillaExpanded.VWE">
+		<defName>LAL_MakeVWEThrowingKnife_Single</defName>
+		<label>make throwing knife</label>
+		<description>Craft 1 throwing knife.</description>
+		<jobString>Making throwing knife.</jobString>
+		<workAmount>1000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Steel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<VWE_Throwing_Knives>1</VWE_Throwing_Knives>
+		</products>
+		<recipeUsers>
+			<li>FueledSmithy</li>
+			<li>ElectricSmithy</li>
+		</recipeUsers>
+	</RecipeDef>
+
+	<RecipeDef ParentName="AmmoRecipeNeolithicBase" MayRequire="OskarPotocki.VFE.Tribals">
+		<defName>LAL_MakeAmmo_VFET_Throwspike_Single</defName>
+		<label>make throwspike</label>
+		<description>Craft 1 throwspike.</description>
+		<jobString>Making throwspike.</jobString>
+		<researchPrerequisite>VFET_Hunting</researchPrerequisite>
+		<effectWorking>Smelt</effectWorking>
+		<unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+		<workAmount>40</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>WoodLog</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>WoodLog</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<VFET_Throwspikes>1</VFET_Throwspikes>
+		</products>
+		<recipeUsers>
+			<li>CraftingSpot</li>
+		</recipeUsers>
+	</RecipeDef>
+
+</Defs>
