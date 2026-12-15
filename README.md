@@ -20,6 +20,7 @@ Work in progress. The feature list will be filled in as features land.
 * **Stuck projectiles**: a Combat Extended projectile that hangs in mid-air is removed after about three seconds.
 * **Flamethrowers**: flame streams arc down within one and a half times the range of the weapon that fires them, instead of flying several times past it. The Vanilla Weapons Expanded flamethrower has less recoil.
 * **Quiver**: with Vanilla Apparel Expanded - Accessories, wearing a quiver halves the aiming time of neolithic and medieval bows and crossbows.
+* **Mech gestation**: mechs need half again as many industrial components, and at least one, so light mechs need one too. Mechs behind high mechtech also need an advanced component. Those that would end up at 12 or more industrial components need 4 fewer. Recipes that already take advanced components stay as they are, and mechs from other mods are covered.
 * **Weapon names**: the Vanilla Weapons Expanded SMG, light SMG and carbine become the MP5K, UZI and AUG.
 
 ## Requirements

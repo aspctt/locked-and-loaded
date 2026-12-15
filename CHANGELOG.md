@@ -39,5 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Flamethrower streams fall faster, so they land within one and a half times the range of the weapon that fires them.
 - Vanilla Weapons Expanded flamethrower: recoil lowered from 0.85 to 0.35.
 - Vanilla Weapons Expanded throwing rocks: 40 per stone block instead of 10.
+- Gestating a mech takes half again as many industrial components, and at least one. Mechs behind high mechtech also need an advanced component, and the biggest of them need 4 fewer industrial components in return. Mechs from other mods are covered.
 
 [Unreleased]: https://github.com/aspctt/locked-and-loaded/commits/main
