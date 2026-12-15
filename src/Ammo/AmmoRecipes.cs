@@ -6,10 +6,8 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Reflection;
 using System.Text.RegularExpressions;
 using CombatExtended;
-using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -88,8 +86,6 @@ public static class AmmoRecipes
 	private static readonly Regex TRAILING_BATCH_PATTERN = new(@"\s+x\s?\d+\s*$", RegexOptions.IgnoreCase);
 	
 	//// References and State
-	
-	private static readonly FieldInfo premultipliedSmallIngredientsField = AccessTools.Field(typeof(RecipeDef), "premultipliedSmallIngredients");
 	
 	private static readonly Dictionary<AmmoDef, List<string>> sizeSetsByAmmo = new();
 	
@@ -262,35 +258,16 @@ public static class AmmoRecipes
 		return lowest == double.MaxValue ? 0 : lowest;
 	}
 	
-	private static IngredientCount? FindFixedIngredient(RecipeDef recipe, ThingDef def)
-	{
-		for (int i = 0; i < recipe.ingredients.Count; i++)
-		{
-			IngredientCount ingredient = recipe.ingredients[i];
-			if (ingredient.IsFixedIngredient && ingredient.FixedIngredient == def)
-			{
-				return ingredient;
-			}
-		}
-		return null;
-	}
-	
 	private static void AddPropellant(RecipeDef recipe, ThingDef propellant, int count)
 	{
 		// CE's sabot rounds already use chemfuel, the propellant goes on top of it
-		IngredientCount? existing = FindFixedIngredient(recipe, propellant);
+		IngredientCount? existing = RecipeIngredients.FindFixed(recipe, propellant);
 		if (existing != null)
 		{
 			existing.SetBaseCount(existing.GetBaseCount() + count);
 			return;
 		}
-		
-		IngredientCount ingredient = new();
-		ingredient.filter.SetAllow(propellant, true);
-		ingredient.SetBaseCount(count);
-		recipe.ingredients.Add(ingredient);
-		recipe.fixedIngredientFilter?.SetAllow(propellant, true);
-		recipe.defaultIngredientFilter?.SetAllow(propellant, true);
+		RecipeIngredients.AddFixed(recipe, propellant, count);
 	}
 	
 	private static void UpdateTexts(RecipeDef recipe, AmmoDef ammo, int oldBatch, int newBatch)
@@ -350,7 +327,7 @@ public static class AmmoRecipes
 		// Write the new batch and drop what the recipe cached from the old ingredients
 		product.count = newBatch;
 		UpdateTexts(recipe, ammo, oldBatch, newBatch);
-		premultipliedSmallIngredientsField.SetValue(recipe, null);
+		RecipeIngredients.ClearCache(recipe);
 	}
 	
 	//// Public API
