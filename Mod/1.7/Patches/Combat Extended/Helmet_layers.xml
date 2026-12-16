@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Helmet layers: Combat Extended puts the recon and power helmet families, and Vanilla
+		Factions Expanded - Empire's deserter and janissary helmets, on the overhead, on-head
+		and strapped-head layers. Taking the on-head layer away leaves room for a balaclava
+		underneath. Strapped-head stays, so gas masks, goggles and headsets still do not fit
+		under a helmet that already filters gas.
+
+		The families share their layers through abstract parents, and Combat Extended adds
+		the extra layers there, so the parents are patched by name: power (marine), recon
+		(with Biotech's mechanitor helmets built on it) and cataphract, the heavy power armor.
+		The gunlink and integrator headset sit on the recon parent but set their own layers,
+		so they are untouched. Removing the one layer keeps the rest in Combat Extended's
+		order, and the last layer, which decides drawing, stays strapped-head.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationRemove">
+				<xpath>Defs/ThingDef[@Name="ApparelArmorHelmetPowerBase" or @Name="ApparelArmorHelmetReconBase"]/apparel/layers/li[.="OnHead"]</xpath>
+			</li>
+			<li Class="PatchOperationRemove" MayRequire="Ludeon.RimWorld.Royalty">
+				<xpath>Defs/ThingDef[@Name="ApparelArmorHelmetCataphractBase"]/apparel/layers/li[.="OnHead"]</xpath>
+			</li>
+
+			<!-- Both helmets are defined by Vanilla Factions Expanded - Empire, which Deserters builds on -->
+			<li Class="PatchOperationRemove" MayRequire="OskarPotocki.VFE.Empire">
+				<xpath>Defs/ThingDef[defName="VFEE_Apparel_DeserterHelmet" or defName="VFEE_Apparel_JanissaryHelmet"]/apparel/layers/li[.="OnHead"]</xpath>
+			</li>
+
+			<!--
+				Janissaries always wear Combat Extended Armors' balaclava. It goes on the shared
+				janissary parent, after Vanilla Factions Expanded - Empire's swap to its own
+				helmet and cuirass, so it fits under either helmet. Required apparel that cannot
+				be worn with the rest is dropped and logged as a config error, which makes a
+				leftover on-head clash show up at load.
+			-->
+			<li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Royalty,CETeam.CombatExtendedArmors">
+				<xpath>Defs/PawnKindDef[@Name="JanissaryBase"]/apparelRequired</xpath>
+				<value>
+					<li>CE_Armor_Balaclava</li>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

@@ -40,5 +40,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Vanilla Weapons Expanded flamethrower: recoil lowered from 0.85 to 0.35.
 - Vanilla Weapons Expanded throwing rocks: 40 per stone block instead of 10.
 - Gestating a mech takes half again as many industrial components, and at least one. Mechs behind high mechtech also need an advanced component, and the biggest of them need 4 fewer industrial components in return. Mechs from other mods are covered.
+- Streamlined and great arrows have a quarter more sharp armor penetration.
+- The spear counts as one-handed, so it can be used with a shield.
+- Recon, marine and cataphract helmets leave room for a balaclava underneath, and so do Vanilla Factions Expanded - Empire's deserter and janissary helmets. With Combat Extended Armors, janissaries always wear one.
+- Combat Extended's plate helmet also fits over a balaclava.
+- Vanilla Armour Expanded light plate armor is worn on the outer layer only, over a shirt and a vest.
+- Vanilla Apparel Expanded surgical mask covers the whole head and fits under hats and simple helmets. Generated pawns no longer wear it.
+- Vanilla Weapons Expanded - Grenades belts throw to 14 cells instead of 10.
 
 [Unreleased]: https://github.com/aspctt/locked-and-loaded/commits/main

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Spear: counts as one-handed, so it can be used with a shield. Combat Extended reads
+		one-handedness from this weapon tag alone, and a shield blocks every attack, melee
+		included, while a two-handed weapon is held. The spear holds its own weaponTags, so
+		the tag can be added straight to it.
+	-->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="MeleeWeapon_Spear"]/weaponTags</xpath>
+		<value>
+			<li>CE_OneHandedWeapon</li>
+		</value>
+	</Operation>
+
+</Patch>

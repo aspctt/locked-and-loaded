@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Grenade belts: throwing range 14 instead of Combat Extended's 10, so a belt beats
+		throwing the same grenade from the hand. That covers every belt, including the ones
+		that only exist with Biotech, Vanilla Weapons Expanded, Vanilla Factions Expanded -
+		Settlers or Vanilla Weapons Expanded - Non-Lethal. All their grenades fly at speed 12,
+		which reaches far beyond 14 cells, so the arc never runs short.
+
+		Each belt holds its own verb. Replace changes every belt that matches and only needs
+		one of them to exist, and the frag, molotov and EMP belts always do.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationReplace" MayRequire="VanillaExpanded.VWEG">
+				<xpath>Defs/ThingDef[defName="VWE_Apparel_GrenadeFragBelt" or defName="VWE_Apparel_GrenadeMolotovBelt" or defName="VWE_Apparel_GrenadeEMPBelt" or defName="VWE_Apparel_GrenadeToxicBelt" or defName="VWE_Apparel_GrenadeSmokeBelt" or defName="VWE_Apparel_GrenadeFlashBelt" or defName="VWE_Apparel_DynamiteBelt" or defName="VWE_Apparel_GrenadeTearGasBelt"]/verbs/li/range</xpath>
+				<value>
+					<range>14</range>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

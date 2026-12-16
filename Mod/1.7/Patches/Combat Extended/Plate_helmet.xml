@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Plate helmet: sits on the overhead and strapped-head layers only, so a balaclava or a
+		broadwrap fits under it. It still covers the full head, so hats, gas masks and goggles
+		stay out. Removing the one layer rather than replacing the list keeps whatever order
+		another patch gave the rest.
+	-->
+	<Operation Class="PatchOperationRemove">
+		<xpath>Defs/ThingDef[defName="CE_Apparel_PlateHelmet"]/apparel/layers/li[.="OnHead"]</xpath>
+	</Operation>
+
+</Patch>

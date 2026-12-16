@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Surgical mask: moves from the overhead layer to strapped-head and covers the whole
+		head, so a hat or a simple helmet can go over it. Things strapped to the face, such as
+		gas masks and goggles, no longer fit with it, and neither do the helmets that take the
+		strapped-head layer themselves: recon, marine, cataphract and plate helmets.
+
+		A full-head item hides hair, beard and eyes by default. Skipping nothing keeps all
+		three drawn. The old mask hid the hair, which a mask has no reason to.
+
+		It never spawns on generated pawns. Every apparel pick for a generated pawn weighs
+		by generateCommonality, so 0 keeps it out of them all. The allow chance of 0 drops it
+		from the random outfit outright, where a weight of 0 can still win in a float edge
+		case. Crafting is unaffected.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationSequence" MayRequire="VanillaExpanded.VAPPE">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="VAE_Headgear_SurgicalMask"]/apparel/layers</xpath>
+						<value>
+							<layers>
+								<li>StrappedHead</li>
+							</layers>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="VAE_Headgear_SurgicalMask"]/apparel/bodyPartGroups</xpath>
+						<value>
+							<bodyPartGroups>
+								<li>FullHead</li>
+							</bodyPartGroups>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/ThingDef[defName="VAE_Headgear_SurgicalMask"]/apparel</xpath>
+						<value>
+							<renderSkipFlags>
+								<li>None</li>
+							</renderSkipFlags>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="VAE_Headgear_SurgicalMask"]/generateCommonality</xpath>
+						<value>
+							<generateCommonality>0</generateCommonality>
+						</value>
+					</li>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/ThingDef[defName="VAE_Headgear_SurgicalMask"]</xpath>
+						<value>
+							<generateAllowChance>0</generateAllowChance>
+						</value>
+					</li>
+				</operations>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

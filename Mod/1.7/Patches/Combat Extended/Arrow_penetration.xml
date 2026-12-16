@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Streamlined and great arrows: sharp armor penetration raised by a quarter, so recurve
+		bows, compound bows, greatbows and longbows keep up better against armor. Crossbow
+		bolts stay ahead at stone and match great arrows at steel. Venom arrows keep the
+		steel value, as in Combat Extended. Flame arrows are left alone: they explode, and
+		their damage never reads the sharp value.
+
+		Every concrete projectile sets its own value, so each one is replaced by name. A
+		selector on the parent def would also catch other mods' arrows built on it.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="Projectile_StreamlinedArrow_Stone"]/projectile/armorPenetrationSharp</xpath>
+				<value>
+					<armorPenetrationSharp>0.63</armorPenetrationSharp>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="Projectile_StreamlinedArrow_Steel" or defName="Projectile_StreamlinedArrow_Venom"]/projectile/armorPenetrationSharp</xpath>
+				<value>
+					<armorPenetrationSharp>1.25</armorPenetrationSharp>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="Projectile_StreamlinedArrow_Plasteel"]/projectile/armorPenetrationSharp</xpath>
+				<value>
+					<armorPenetrationSharp>1.88</armorPenetrationSharp>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="Projectile_GreatArrow_Stone"]/projectile/armorPenetrationSharp</xpath>
+				<value>
+					<armorPenetrationSharp>1.25</armorPenetrationSharp>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="Projectile_GreatArrow_Steel" or defName="Projectile_GreatArrow_Venom"]/projectile/armorPenetrationSharp</xpath>
+				<value>
+					<armorPenetrationSharp>2.5</armorPenetrationSharp>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>Defs/ThingDef[defName="Projectile_GreatArrow_Plasteel"]/projectile/armorPenetrationSharp</xpath>
+				<value>
+					<armorPenetrationSharp>3.75</armorPenetrationSharp>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

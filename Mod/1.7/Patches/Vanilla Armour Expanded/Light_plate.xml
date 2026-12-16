@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Light plate armor: shell layer only, so it can be worn over a shirt and a vest. It
+		used to take the middle layer as well, which ruled out the vests that make sense
+		under plates. The list order matters too: the last layer decides how it is drawn,
+		and with shell last it draws like the vanilla plate armor.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationSequence" MayRequire="VanillaExpanded.VARME">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="VAE_Apparel_LightPlateArmor"]/apparel/layers</xpath>
+						<value>
+							<layers>
+								<li>Shell</li>
+							</layers>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="VAE_Apparel_LightPlateArmor"]/description</xpath>
+						<value>
+							<description>Overlapping plates of armor covering the chest, shoulders and arms. Worn as an outer layer, over a shirt and a vest.</description>
+						</value>
+					</li>
+				</operations>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

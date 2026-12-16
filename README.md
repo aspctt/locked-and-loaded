@@ -21,6 +21,12 @@ Work in progress. The feature list will be filled in as features land.
 * **Flamethrowers**: flame streams arc down within one and a half times the range of the weapon that fires them, instead of flying several times past it. The Vanilla Weapons Expanded flamethrower has less recoil.
 * **Quiver**: with Vanilla Apparel Expanded - Accessories, wearing a quiver halves the aiming time of neolithic and medieval bows and crossbows.
 * **Mech gestation**: mechs need half again as many industrial components, and at least one, so light mechs need one too. Mechs behind high mechtech also need an advanced component. Those that would end up at 12 or more industrial components need 4 fewer. Recipes that already take advanced components stay as they are, and mechs from other mods are covered.
+* **Arrows**: streamlined and great arrows have a quarter more sharp armor penetration.
+* **Spear**: counts as one-handed, so it can be used with a shield.
+* **Helmets**: recon, marine and cataphract helmets, Combat Extended's plate helmet and Vanilla Factions Expanded - Empire's deserter and janissary helmets leave room for a balaclava underneath. With Combat Extended Armors, janissaries always wear one.
+* **Light plate armor** (Vanilla Armour Expanded): worn on the outer layer only, over a shirt and a vest.
+* **Surgical mask** (Vanilla Apparel Expanded): covers the whole head and fits under hats and simple helmets. Generated pawns never wear it.
+* **Grenade belts** (Vanilla Weapons Expanded - Grenades): throw to 14 cells instead of 10.
 * **Weapon names**: the Vanilla Weapons Expanded SMG, light SMG and carbine become the MP5K, UZI and AUG.
 
 ## Requirements
