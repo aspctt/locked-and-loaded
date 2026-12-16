@@ -36,7 +36,9 @@ public static class QuiverAiming
 	private static ThingDef? quiver;
 	private static bool hasApplied;
 	
-	public static bool IsQuiverModActive => ModsConfig.IsActive(QUIVER_MOD_ID);
+	// Looked up through the mod list rather than ModsConfig, which misses a Workshop copy
+	// that RimWorld renamed because a local copy of the same mod is also installed
+	public static bool IsQuiverModActive => ModLister.GetActiveModWithIdentifier(QUIVER_MOD_ID, ignorePostfix: true) != null;
 	
 	//// Private Functions
 	

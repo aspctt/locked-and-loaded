@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Makeshift LMG: Combat Extended makes it 11.5 kg and 15.7 bulk, heavier than any light
+		machine gun it has, factory or not (its own LMG is 8.7 and 12.9, a PKM 7.5 and 14.9).
+		Crude welding still earns it some extra weight, but not that much, now that tribal
+		machinists carry it into raids along with their other gear.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationSequence" MayRequire="VanillaExpanded.VWEMS">
+				<operations>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="VWE_Gun_MakeshiftLMG"]/statBases/Mass</xpath>
+						<value>
+							<Mass>10</Mass>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/ThingDef[defName="VWE_Gun_MakeshiftLMG"]/statBases/Bulk</xpath>
+						<value>
+							<Bulk>14</Bulk>
+						</value>
+					</li>
+				</operations>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>

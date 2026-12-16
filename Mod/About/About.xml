@@ -29,10 +29,13 @@
 		<li>CETeam.CombatExtendedMelee</li>
 		<li>VanillaExpanded.VWE</li>
 		<li>VanillaExpanded.VWEG</li>
+		<li>VanillaExpanded.VWEMS</li>
 		<li>VanillaExpanded.VAPPE</li>
 		<li>VanillaExpanded.VARME</li>
 		<li>VanillaExpanded.VFEProduction</li>
 		<li>OskarPotocki.VFE.Empire</li>
+		<li>OskarPotocki.VFE.Medieval2</li>
 		<li>OskarPotocki.VFE.Tribals</li>
+		<li>vanillaracesexpanded.hussar</li>
 	</loadAfter>
 </ModMetaData>

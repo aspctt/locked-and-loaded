@@ -17,4 +17,7 @@
 	<!-- Quiver, added to its description: {0} is the share of the aiming time that is left -->
 	<LAL_QuiverAiming>With Combat Extended, the wearer aims neolithic and medieval bows and crossbows in {0} of the usual time.</LAL_QuiverAiming>
 
+	<!-- Move speed breakdown for Vanilla Races Expanded - Hussar's Unconstrained gene: {0} is the gene's label -->
+	<LAL_UnconstrainedCarriedWeight>{0}: carried weight does not slow this pawn down</LAL_UnconstrainedCarriedWeight>
+
 </LanguageData>

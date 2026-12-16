@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Combat Extended projectiles that hang in mid-air are removed after about three seconds.
 - With Vanilla Apparel Expanded - Accessories, wearing a quiver halves the aiming time of neolithic and medieval bows and crossbows.
 - A one-time conversion for existing saves: 30 old laser charge packs become one, in stacks, loadouts, held items and bills.
+- With Vanilla Weapons Expanded - Makeshift, tribes field machinists, tribal gun-users with makeshift guns, as often as thunderers.
 
 ### Changed
 
@@ -47,5 +48,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Vanilla Armour Expanded light plate armor is worn on the outer layer only, over a shirt and a vest.
 - Vanilla Apparel Expanded surgical mask covers the whole head and fits under hats and simple helmets. Generated pawns no longer wear it.
 - Vanilla Weapons Expanded - Grenades belts throw to 14 cells instead of 10.
+- With Vanilla Factions Expanded - Medieval 2, thunderers carry a musket or a flintlock, with more weapon money and 3 to 5 magazines.
+- Vanilla Weapons Expanded - Makeshift LMG: 10 kg and 14 bulk instead of 11.5 and 15.7.
+- With Vanilla Races Expanded - Hussar, the Unconstrained gene also lifts Combat Extended's carried weight penalty to move speed, and the move speed breakdown says so.
 
 [Unreleased]: https://github.com/aspctt/locked-and-loaded/commits/main

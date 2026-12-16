@@ -27,5 +27,7 @@ public static class StartupPasses
 		FlamethrowerStreams.Apply();
 		QuiverAiming.Apply();
 		MechGestationCosts.Apply();
+		TribalMachinists.Apply();
+		UnconstrainedCarriedWeight.Apply();
 	}
 }

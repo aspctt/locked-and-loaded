@@ -27,6 +27,8 @@ Work in progress. The feature list will be filled in as features land.
 * **Light plate armor** (Vanilla Armour Expanded): worn on the outer layer only, over a shirt and a vest.
 * **Surgical mask** (Vanilla Apparel Expanded): covers the whole head and fits under hats and simple helmets. Generated pawns never wear it.
 * **Grenade belts** (Vanilla Weapons Expanded - Grenades): throw to 14 cells instead of 10.
+* **Tribal gunners**: with Vanilla Factions Expanded - Medieval 2, thunderers carry a musket or a flintlock, with more weapon money and magazines. With Vanilla Weapons Expanded - Makeshift, tribes also field machinists with makeshift guns, as often as thunderers, and the makeshift LMG is lighter and less bulky.
+* **Unconstrained** (Vanilla Races Expanded - Hussar): the gene also lifts Combat Extended's carried weight penalty to move speed, and the move speed breakdown says so.
 * **Weapon names**: the Vanilla Weapons Expanded SMG, light SMG and carbine become the MP5K, UZI and AUG.
 
 ## Requirements

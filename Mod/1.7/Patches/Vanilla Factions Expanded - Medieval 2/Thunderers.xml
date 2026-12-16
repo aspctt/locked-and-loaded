@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Thunderers: with Vanilla Factions Expanded - Medieval 2, Combat Extended's tribal
+		gun-user carries a musket or a flintlock instead of a revolver, autopistol, pump
+		shotgun or bolt-action rifle. A tag of its own marks the two guns, since every tag
+		they already have also covers the arquebus, the hand cannon or every gun.
+
+		Combat Extended already counts the flintlock as one-handed, so a flintlock thunderer
+		still rolls for a shield and a musket thunderer does not. Shields and sidearms stay
+		as Combat Extended set them.
+
+		Weapon money: the minimum always affords the musket, at about 185 silver the dearer
+		of the two. Magazines: Combat Extended counts a magazine for these guns as 4 musket
+		balls and 3 flintlock balls, so 3 to 5 of them make 12 to 20 and 9 to 15 shots.
+	-->
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationSequence" MayRequire="OskarPotocki.VFE.Medieval2">
+				<operations>
+					<li Class="PatchOperationAdd">
+						<xpath>Defs/ThingDef[defName="VFEM2_Gun_Musket" or defName="VFEM2_Gun_Flintlock"]/weaponTags</xpath>
+						<value>
+							<li>LAL_TribalMusket</li>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/PawnKindDef[defName="CE_Tribal_Gunner"]/weaponTags</xpath>
+						<value>
+							<weaponTags>
+								<li>LAL_TribalMusket</li>
+							</weaponTags>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/PawnKindDef[defName="CE_Tribal_Gunner"]/weaponMoney</xpath>
+						<value>
+							<weaponMoney>
+								<min>200</min>
+								<max>320</max>
+							</weaponMoney>
+						</value>
+					</li>
+					<li Class="PatchOperationReplace">
+						<xpath>Defs/PawnKindDef[defName="CE_Tribal_Gunner"]/modExtensions/li[@Class="CombatExtended.LoadoutPropertiesExtension"]/primaryMagazineCount</xpath>
+						<value>
+							<primaryMagazineCount>
+								<min>3</min>
+								<max>5</max>
+							</primaryMagazineCount>
+						</value>
+					</li>
+				</operations>
+			</li>
+		</operations>
+	</Operation>
+
+</Patch>
